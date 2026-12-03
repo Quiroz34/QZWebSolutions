@@ -5,6 +5,15 @@ const ROOT = path.join(__dirname, '..');
 const HTML_DIR = path.join(ROOT, 'html');
 const SITE_URL = 'https://qzwebsolutions.com';
 const PHONE = '527228964383';
+const INDEXABLE_SLUGS = new Set([
+  'mexico',
+  'toluca',
+  'abogados',
+  'dentistas',
+  'inmobiliarias',
+  'medicos',
+  'restaurantes'
+]);
 
 const cityPages = [
   ['mexico', 'México', 'todo el país'],
@@ -150,6 +159,10 @@ function renderPage(page) {
     ? `Tu sitio debe explicar, convencer y facilitar el contacto en segundos. Por eso construimos landings enfocadas en búsqueda local, confianza y conversión.`
     : `Una buena página para ${page.audience} no solo se ve bien: ordena tus servicios, resuelve dudas y convierte el interés en mensajes, llamadas o citas.`;
 
+  const robots = INDEXABLE_SLUGS.has(page.slug)
+    ? 'index, follow, max-snippet:-1, max-image-preview:large'
+    : 'noindex, follow';
+
   return `<!DOCTYPE html>
 <html lang="es-MX">
 
@@ -158,7 +171,7 @@ function renderPage(page) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>${esc(page.title)}</title>
     <meta name="description" content="${esc(page.description)}">
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <meta name="robots" content="${robots}">
     <link rel="canonical" href="${canonical}">
     <meta property="og:title" content="${esc(page.title)}">
     <meta property="og:description" content="${esc(page.description)}">

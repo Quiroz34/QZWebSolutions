@@ -6,6 +6,15 @@ const ROOT = path.join(__dirname, '..');
 const HTML_DIR = path.join(ROOT, 'html');
 const BLOG_DIR = path.join(HTML_DIR, 'blog');
 const SITEMAP_PATH = path.join(ROOT, 'public', 'sitemap.xml');
+const INDEXABLE_LANDINGS = new Set([
+  'diseno-web-mexico',
+  'diseno-web-toluca',
+  'diseno-web-abogados',
+  'diseno-web-dentistas',
+  'diseno-web-inmobiliarias',
+  'diseno-web-medicos',
+  'diseno-web-restaurantes'
+]);
 
 const today = new Date().toISOString().slice(0, 10);
 
@@ -27,13 +36,16 @@ function routeForTopLevelFile(file) {
     blog: '/blog',
     projects: '/proyectos',
     proceso: '/proceso',
+    nosotros: '/nosotros',
     privacy: '/privacy',
     terms: '/terms'
   };
 
   if (slug === '404') return null;
   if (routes[slug]) return routes[slug];
-  if (slug.startsWith('diseno-web-')) return `/${slug}`;
+  if (slug.startsWith('diseno-web-')) {
+    return INDEXABLE_LANDINGS.has(slug) ? `/${slug}` : null;
+  }
   return null;
 }
 

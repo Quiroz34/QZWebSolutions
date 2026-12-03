@@ -1,176 +1,33 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es-MX">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404 — Página No Encontrada | QZ Web Solutions</title>
-    <meta name="description" content="Página no encontrada. Regresa al inicio de QZ Web Solutions y encuentra lo que buscas.">
-    <meta name="robots" content="noindex, nofollow">
-    <link rel="stylesheet" href="/css/styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="icon" href="/assets/logofv2.jpg" type="image/jpeg">
-    <style>
-        body {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 2rem;
-            position: relative;
-            overflow: hidden;
-        }
-        .err-glow {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(0,212,255,0.06) 0%, transparent 65%);
-            pointer-events: none;
-            z-index: 0;
-        }
-        .err-container {
-            position: relative;
-            z-index: 1;
-            max-width: 540px;
-        }
-        .err-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            color: var(--primary);
-            background: rgba(0,212,255,0.07);
-            border: 1px solid rgba(0,212,255,0.2);
-            padding: 0.3rem 0.85rem;
-            border-radius: 4px;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            margin-bottom: 1.5rem;
-        }
-        .err-code {
-            font-family: var(--font-heading);
-            font-size: clamp(6rem, 18vw, 10rem);
-            font-weight: 700;
-            line-height: 1;
-            letter-spacing: -0.05em;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 0.5rem;
-        }
-        .err-title {
-            font-size: clamp(1.2rem, 3vw, 1.75rem);
-            color: var(--text);
-            margin-bottom: 0.75rem;
-        }
-        .err-desc {
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            line-height: 1.7;
-            margin-bottom: 2.5rem;
-            background: var(--bg-surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 1rem 1.5rem;
-        }
-        .err-desc .err-path {
-            color: var(--primary);
-        }
-        .err-actions {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-bottom: 3rem;
-        }
-        .btn-err-primary {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: var(--primary);
-            color: #000;
-            font-weight: 700;
-            font-size: 0.9rem;
-            padding: 0.75rem 1.5rem;
-            border-radius: var(--radius-sm);
-            transition: var(--transition);
-        }
-        .btn-err-primary:hover { background: #fff; transform: translateY(-2px); }
-        .btn-err-secondary {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: transparent;
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            padding: 0.75rem 1.5rem;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            transition: var(--transition);
-        }
-        .btn-err-secondary:hover { border-color: var(--border-hover); color: var(--text); transform: translateY(-2px); }
-        .err-links {
-            display: flex;
-            gap: 2rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        .err-links a {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-        .err-links a:hover { color: var(--primary); }
-    </style>
-</head>
-<body>
-    <div class="err-glow"></div>
-
-    <div class="err-container">
-        <div class="err-badge">
-            <i class="fas fa-triangle-exclamation"></i> Error 404
-        </div>
-
-        <div class="err-code">404</div>
-
-        <h1 class="err-title">Módulo no encontrado</h1>
-
-        <div class="err-desc">
-            <span style="color:var(--text-muted)">$ </span><span class="err-path">qz get <span id="err-url"></span></span><br>
-            <span style="color:var(--error)">→ Error: La página solicitada no existe o fue movida.</span>
-        </div>
-
-        <div class="err-actions">
-            <a href="/" class="btn-err-primary">
-                <i class="fas fa-house"></i> Ir al Inicio
-            </a>
-            <a href="/#contacto" class="btn-err-secondary">
-                <i class="fas fa-headset"></i> Contactar Soporte
-            </a>
-        </div>
-
-        <nav class="err-links">
-            <a href="/#servicios"><i class="fas fa-cogs"></i> Servicios</a>
-            <a href="/proyectos"><i class="fas fa-folder-open"></i> Proyectos</a>
-            <a href="/blog"><i class="fas fa-newspaper"></i> Blog</a>
-            <a href="/#precios"><i class="fas fa-tag"></i> Precios</a>
-        </nav>
-    </div>
-
-    <script>
-        // Mostrar la URL que causó el error
-        const pathEl = document.getElementById('err-url');
-        if (pathEl) pathEl.textContent = window.location.pathname;
-    </script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>404 — Página no encontrada | QZ Web Solutions</title>
+    <meta name="description" content="La página solicitada no existe. Regresa al inicio de QZ Web Solutions." />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#080808" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/editorial-pages.css?v=1.4" />
+  </head>
+  <body class="error-page">
+    <a class="skip" href="#contenido">Ir al contenido</a>
+    <header class="inner-header">
+      <a class="brand" href="/" aria-label="QZ Web Solutions, inicio"><span class="brand-mark">QZ</span><span class="brand-name">WEB SOLUTIONS</span></a>
+      <nav class="inner-nav" aria-label="Navegación principal"><a href="/">Inicio</a><a href="/proyectos">Proyectos</a><a href="/blog">Blog</a><a href="/#planes">Planes</a></nav>
+      <a class="header-contact" href="/#contacto">Hablemos</a><button class="menu-button" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Abrir menú"><span></span><span></span></button>
+    </header>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Navegación móvil"><a href="/">Inicio</a><a href="/proyectos">Proyectos</a><a href="/blog">Blog</a><a href="/#planes">Planes</a><a href="/#contacto">Cotizar proyecto</a></nav>
+    <main id="contenido" class="error-main">
+      <section class="error-shell">
+        <div class="error-copy"><div class="kicker"><i></i>ERROR 404 · RUTA NO DISPONIBLE</div><strong class="error-code">404</strong><h1>Esta página salió del <em>mapa.</em></h1><p>La dirección <code id="err-url"></code> no existe o fue movida. Puedes volver al inicio o explorar nuestros proyectos.</p><div class="error-actions"><a class="error-primary" href="/">Volver al inicio</a><a href="/proyectos">Explorar proyectos</a></div></div>
+        <div class="error-orbit" aria-hidden="true"><span>QZ</span><i></i><i></i><i></i></div>
+      </section>
+    </main>
+    <footer class="inner-footer"><span>© 2026 QZ Web Solutions · Toluca, México</span><nav><a href="/proyectos">Proyectos</a><a href="/privacy">Privacidad</a><a href="/terms">Términos</a></nav></footer>
+    <script>const pathElement=document.getElementById("err-url");if(pathElement)pathElement.textContent=window.location.pathname;</script>
+    <script src="/js/editorial-pages.js?v=1.2" defer></script>
+  </body>
 </html>

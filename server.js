@@ -69,12 +69,12 @@ app.post("/contact", (req, res) => {
 });
 
 // Páginas Legales
-app.get('/privacy', (req, res) => {
+app.get(['/privacy', '/privacidad'], (req, res) => {
   res.sendFile(path.join(__dirname, 'html', 'privacy.html'));
 });
 
 // Terms
-app.get('/terms', (req, res) => {
+app.get(['/terms', '/terminos'], (req, res) => {
   res.sendFile(path.join(__dirname, 'html', 'terms.html'));
 });
 
@@ -85,6 +85,10 @@ app.get('/proyectos', (req, res) => {
 
 app.get('/proceso', (req, res) => {
   res.sendFile(path.join(__dirname, 'html', 'proceso.html'));
+});
+
+app.get('/nosotros', (req, res) => {
+  res.sendFile(path.join(__dirname, 'html', 'nosotros.html'));
 });
 
 // Blog
@@ -249,15 +253,11 @@ REGLAS DE INTERACCIÓN
 const FALLBACK_CHAT_RESPONSES = {
   prices: `Claro. Estos son los precios actuales:
 
-- **Landing Express:** desde $3,300 MXN
 - **Plan Startup:** $4,800 MXN
 - **Plan Profesional:** $7,800 MXN
 - **Plan Premium:** desde $12,000 MXN
 
 Puedes ver la tabla en [Planes y precios](#precios) o pedir una cotización directa por [WhatsApp](https://wa.me/527228964383).`,
-  promo: `Tenemos la **promoción especial Landing Express** desde **$3,300 MXN**, vigente hasta el **30 de junio de 2026**.
-
-Es una opción de entrada para lanzar tu presencia digital. Puedes pedirla directo por [WhatsApp](https://wa.me/527228964383).`,
   delivery: `Los tiempos dependen del plan:
 
 - **Startup:** 10-13 dias
@@ -274,15 +274,11 @@ Si me escribes por [WhatsApp](https://wa.me/527228964383), te podemos orientar c
 Para cotizar más rápido, cuéntanos qué tipo de negocio tienes y qué necesitas en tu página web.`,
   default: `Gracias por escribir a QZ Web Solutions. Podemos ayudarte con páginas web profesionales, apps Android y software a medida.
 
-Para orientarte mejor, cuéntanos qué tipo de negocio tienes, qué necesitas en tu página web y si buscas una opción como **Landing Express**, **Startup**, **Profesional** o **Premium**. También puedes escribir directo por [WhatsApp](https://wa.me/527228964383).`
+Para orientarte mejor, cuéntanos qué tipo de negocio tienes, qué necesitas en tu página web y si buscas una opción como **Startup**, **Profesional** o **Premium**. También puedes escribir directo por [WhatsApp](https://wa.me/527228964383).`
 };
 
 function getFallbackChatResponse(message) {
   const text = String(message || "").toLowerCase();
-
-  if (/landing|express|promocion|promoci[oó]n|oferta|3300|3,300/.test(text)) {
-    return FALLBACK_CHAT_RESPONSES.promo;
-  }
 
   if (/precio|precios|costo|costos|cuanto|cu[aá]nto|plan|planes|paquete|paquetes|startup|profesional|premium|4800|7800|12000|12,000/.test(text)) {
     return FALLBACK_CHAT_RESPONSES.prices;
